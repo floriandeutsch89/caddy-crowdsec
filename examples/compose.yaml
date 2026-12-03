@@ -115,7 +115,7 @@ services:
   # Daily check for new :latest images of labeled containers (Caddy, CrowdSec).
   # :latest moves only after green CI on main (README), so this deploys tested builds.
   watchtower:
-    image: nickfedor/watchtower:1.23.2@sha256:62fb91130ddb493f869cad7e198fa260dd16c5da293ed092cbd5d8781566f7a6
+    image: nickfedor/watchtower:1.24.1@sha256:617a7d5523280cb73adac4d7977604afbe66b7ea86211f2ae0cbfa2043041d61
     container_name: watchtower
     restart: unless-stopped
     environment:
