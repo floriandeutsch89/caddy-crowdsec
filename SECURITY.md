@@ -23,9 +23,9 @@ Only `:edge`/`:latest` get new builds; `:latest` follows every tested main build
   merges main into failed auto-merge PRs so they re-test against the current main (e.g. after a
   CVE fix). Both act through a GitHub App, because merges/pushes with `GITHUB_TOKEN` trigger no
   workflows (no CI or publish on main). Setup: an App on this repo only with Contents and Pull
-  requests read/write and Checks read; its ID and private key as `AUTOMERGE_APP_ID` /
-  `AUTOMERGE_APP_PRIVATE_KEY` under both Actions and Dependabot secrets; "Allow auto-merge" on in
-  the repo settings.
+  requests read/write and Checks read; its Client ID and private key as `AUTOMERGE_APP_CLIENT_ID`
+  / `AUTOMERGE_APP_PRIVATE_KEY` under both Actions and Dependabot secrets; "Allow auto-merge" on
+  in the repo settings.
 - Every PR and push to main: govulncheck, zizmor, and a `docker-security` job per image (hadolint,
   Trivy image scan failing on fixable HIGH/CRITICAL, Trivy Dockerfile misconfiguration scan).
   Accepted findings live in `.trivyignore.yaml` and `.govulncheck-ignore`, each with a reason
