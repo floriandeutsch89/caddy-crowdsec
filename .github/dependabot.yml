@@ -14,6 +14,10 @@ updates:
     groups:
       go-modules:
         patterns: ['*']
+      # Security updates are not grouped by default (one PR per module, e.g. otel).
+      go-security:
+        applies-to: security-updates
+        patterns: ['*']
   - package-ecosystem: docker
     directory: /
     schedule:
