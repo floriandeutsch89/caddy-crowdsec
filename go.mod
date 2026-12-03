@@ -5,7 +5,7 @@ go 1.26.1
 require (
 	github.com/caddy-dns/acmedns v0.7.0
 	github.com/caddyserver/caddy/v2 v2.11.9
-	github.com/hslatman/caddy-crowdsec-bouncer v0.15.0
+	github.com/hslatman/caddy-crowdsec-bouncer v0.15.1
 	github.com/mholt/caddy-ratelimit v0.1.0
 )
 
