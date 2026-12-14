@@ -1,1 +1,5 @@
 # govulncheck has no ignore file; CI filters these IDs. Format: ID EXPIRY(YYYY-MM-DD) reason
+GO-2026-6810 2027-01-31 go-jose/v3 EOL, no fix; pulled in by caddy v2.11.9 -> smallstep/certificates v0.30.2. Caddy master already on v4; drop on next caddy release
+GO-2026-6811 2027-01-31 go-jose/v3 EOL, no fix; see GO-2026-6810
+GO-2026-6812 2027-01-31 go-jose/v3 EOL, no fix; see GO-2026-6810
+GO-2026-6813 2027-01-31 go-jose/v3 EOL, no fix; see GO-2026-6810
