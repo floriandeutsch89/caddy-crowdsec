@@ -85,6 +85,7 @@ jobs:
           context: .
           load: true
           tags: caddy:test
+          no-cache-filters: runtime # fresh apk upgrade
           # Separate scopes: amd64 (test, e2e) and multi-arch (publish) would overwrite each other.
           cache-from: type=gha,scope=amd64-caddy
           cache-to: type=gha,mode=max,scope=amd64-caddy
@@ -163,6 +164,7 @@ jobs:
           context: ${{ matrix.context }}
           load: true
           tags: ${{ matrix.image }}:test
+          no-cache-filters: runtime # fresh apk upgrade
           cache-from: type=gha,scope=amd64-${{ matrix.image }}
           cache-to: type=gha,mode=max,scope=amd64-${{ matrix.image }}
       # Fixable HIGH/CRITICAL only; accepted findings with expiry in .trivyignore.yaml.
@@ -189,6 +191,7 @@ jobs:
           context: .
           load: true
           tags: caddy:test
+          no-cache-filters: runtime # fresh apk upgrade
           cache-from: type=gha,scope=amd64-caddy
       - name: Build crowdsec (amd64)
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
@@ -306,6 +309,7 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           provenance: mode=max
           sbom: true
+          no-cache-filters: runtime # fresh apk upgrade
           cache-from: |
             type=gha,scope=multi-${{ matrix.image }}
             type=gha,scope=amd64-${{ matrix.image }}
