@@ -3,7 +3,7 @@
 # by Dependabot) instead of resolved by xcaddy at build time.
 
 # Builder runs natively and cross-compiles (pure Go), so arm64 needs no QEMU here.
-FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS builder
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS builder
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN --mount=type=cache,target=/go/pkg/mod \
@@ -17,7 +17,8 @@ RUN --mount=type=cache,target=/go/pkg/mod \
 
 # Runtime base only supplies the filesystem layout (Caddyfile, mime types, CA
 # certs, XDG env); the binary is ours, so its tag may lag go.mod briefly.
-FROM caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+FROM caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0 AS runtime
+# CI rebuilds this stage uncached (no-cache-filters), else apk upgrade goes stale.
 # Fixed non-root UID; group 0 with g=u so arbitrary UIDs (OpenShift, always GID 0)
 # can write too. Volumes from the root-running stock image need a one-time chown (README).
 RUN apk upgrade --no-cache \

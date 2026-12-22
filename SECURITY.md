@@ -32,7 +32,8 @@ Only `:edge`/`:latest` get new builds; `:latest` follows every tested main build
   and an expiry; an expired entry fails CI again.
 - Every push and PR, docs included: gitleaks over the full history and a check that no `.env`,
   key or CrowdSec credentials file is tracked (`.github/workflows/secrets.yml`).
-- Weekly re-scan with fresh vulnerability data; base image fixes arrive as Dependabot PRs.
+- Weekly re-scan with fresh vulnerability data; the Caddy image is republished weekly with
+  current Alpine packages. Base image fixes arrive as Dependabot PRs.
 - Images carry an SBOM, BuildKit provenance and a Sigstore-signed GitHub attestation
   (`gh attestation verify`, see README).
 - The CrowdSec image is upstream `crowdsecurity/crowdsec` plus config. Its CVE scan is reported

@@ -249,7 +249,7 @@ Verify an image: `gh attestation verify oci://ghcr.io/floriandeutsch89/caddy:lat
 ## Build and update
 
 - Modules are pinned in `go.mod`/`go.sum` (`main.go` replaces xcaddy); Dependabot opens update
-  PRs weekly. Manual: `go get github.com/caddyserver/caddy/v2@vX.Y.Z && go mod tidy`.
+  PRs weekly (Dockerfile: daily). Manual: `go get github.com/caddyserver/caddy/v2@vX.Y.Z && go mod tidy`.
 - New plugin: blank import in `main.go`, `go mod tidy`, add it to the CI smoke test and
   `test/Caddyfile`.
 - CI lints, builds, smoke-tests, scans (govulncheck, Trivy) and publishes with SBOM and a
