@@ -1,5 +1,6 @@
 # Lint, build, smoke-test and scan on every PR/push; publish to GHCR from main.
-# Weekly run re-scans with fresh vulnerability data; base image fixes arrive as Dependabot digest PRs.
+# Weekly run re-scans with fresh vulnerability data and republishes caddy (new Alpine packages);
+# base image fixes arrive as Dependabot digest PRs.
 name: ci
 
 # Docs-only pushes skip CI (they cannot change an image or the stack). PRs always run:
@@ -85,6 +86,7 @@ jobs:
           context: .
           load: true
           tags: caddy:test
+          no-cache-filters: runtime # fresh apk upgrade
           # Separate scopes: amd64 (test, e2e) and multi-arch (publish) would overwrite each other.
           cache-from: type=gha,scope=amd64-caddy
           cache-to: type=gha,mode=max,scope=amd64-caddy
@@ -163,6 +165,7 @@ jobs:
           context: ${{ matrix.context }}
           load: true
           tags: ${{ matrix.image }}:test
+          no-cache-filters: runtime # fresh apk upgrade
           cache-from: type=gha,scope=amd64-${{ matrix.image }}
           cache-to: type=gha,mode=max,scope=amd64-${{ matrix.image }}
       # Fixable HIGH/CRITICAL only; accepted findings with expiry in .trivyignore.yaml.
@@ -189,6 +192,7 @@ jobs:
           context: .
           load: true
           tags: caddy:test
+          no-cache-filters: runtime # fresh apk upgrade
           cache-from: type=gha,scope=amd64-caddy
       - name: Build crowdsec (amd64)
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
@@ -256,7 +260,8 @@ jobs:
         id: gate
         env:
           INPUTS: ${{ matrix.inputs }}
-          FORCE: ${{ inputs.force || false }}
+          # Weekly: Alpine fixes change no input file, so republish caddy anyway.
+          FORCE: ${{ inputs.force || (github.event_name == 'schedule' && matrix.image == 'caddy') }}
         run: |
           set -euo pipefail
           # shellcheck disable=SC2086 # INPUTS is a list of paths
@@ -275,6 +280,13 @@ jobs:
       - if: steps.gate.outputs.publish == 'true'
         uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
 
+      # Scheduled runs carry no head_commit, so read the message from the checkout.
+      - name: Hold back :latest?
+        id: hold
+        run: |
+          if git log -1 --format=%B | grep -qF '[no-latest]'; then latest=false; else latest=true; fi
+          echo "latest=$latest" >> "$GITHUB_OUTPUT"
+
       - name: Tags and labels
         if: steps.gate.outputs.publish == 'true'
         id: meta
@@ -286,7 +298,7 @@ jobs:
           # [no-latest] (breaking change: update compose first, then promote).
           tags: |
             type=raw,value=edge
-            type=raw,value=latest,enable=${{ !contains(github.event.head_commit.message, '[no-latest]') }}
+            type=raw,value=latest,enable=${{ steps.hold.outputs.latest }}
             type=raw,value=${{ steps.version.outputs.version }}
             type=sha
           labels: |
@@ -306,6 +318,7 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           provenance: mode=max
           sbom: true
+          no-cache-filters: runtime # fresh apk upgrade
           cache-from: |
             type=gha,scope=multi-${{ matrix.image }}
             type=gha,scope=amd64-${{ matrix.image }}
