@@ -1,6 +1,6 @@
 # CrowdSec for the Caddy stack: collections and log acquisition baked in, so
 # compose needs no CrowdSec config beyond the bouncer key.
-FROM crowdsecurity/crowdsec:v1.8.1@sha256:0f2523fa61ef507f15d953045cface490cc880670c62f2755ced17524107f71a
+FROM crowdsecurity/crowdsec:v1.8.3@sha256:37c8e8120838a18e1e27e1cd175764018143121972f3934ae801129fcc3c3c42
 # caddy: log parser + HTTP scenarios (probing, crawling, brute force, CVE probes).
 # whitelist-good-actors: never ban well-known bots, CDNs and DNS resolvers.
 # appsec-*: WAF rules (known CVEs, generic attacks) for the AppSec component.
