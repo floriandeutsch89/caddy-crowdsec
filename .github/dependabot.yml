@@ -21,10 +21,11 @@ updates:
   - package-ecosystem: docker
     directory: /
     schedule:
-      interval: weekly
-      day: monday
+      # Daily, and no cooldown for golang: its digest carries Go security fixes.
+      interval: daily
     cooldown:
       default-days: 7
+      exclude: ['golang']
     commit-message:
       prefix: 'deps(docker)'
   - package-ecosystem: github-actions
